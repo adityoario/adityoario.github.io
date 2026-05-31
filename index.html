@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portofolio pribadi Adityo Ario Nugroho — Lulusan Teknik Industri dan Staff Administrasi." />
+  <meta name="keywords" content="Adityo Ario Nugroho, portofolio, teknik industri, admin, administrasi, indonesia" />
+  <meta name="author" content="Adityo Ario Nugroho" />
+  <title>Adityo Ario Nugroho — Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Background Canvas -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo" aria-label="Home">
+        <span class="logo-bracket">&lt;</span>
+        <span class="logo-name">Adit</span>
+        <span class="logo-bracket">/&gt;</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">Profil</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Keahlian</a></li>
+        <li><a href="#experience" class="nav-link" data-section="experience">Pengalaman</a></li>
+        <li><a href="#education" class="nav-link" data-section="education">Pendidikan</a></li>
+        <li><a href="#certifications" class="nav-link" data-section="certifications">Sertifikasi</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Kontak</a></li>
+      </ul>
+
+      <a href="CV Adityo Ario Nugroho.pdf" target="_blank" class="btn-resume" aria-label="Download CV">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Lihat CV
+      </a>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Terbuka untuk Peluang Baru
+      </div>
+
+      <h1 class="hero-title">
+        <span class="title-greeting">Halo, saya</span>
+        <span class="title-name" id="typedName">Adityo Ario Nugroho</span>
+        <span class="title-role">
+          <span class="role-prefix">Seorang </span>
+          <span class="typed-text" id="typedText"></span>
+          <span class="typed-cursor">|</span>
+        </span>
+      </h1>
+
+      <p class="hero-description">
+        Lulusan Sarjana Teknik Industri yang disiplin dan berorientasi pada detail. Berpengalaman dalam 
+        <span class="highlight">administrasi</span>, <span class="highlight">pengendalian kualitas</span>, 
+        dan memiliki <span class="highlight">semangat tinggi</span> untuk terus belajar dan berinovasi.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#experience" class="btn-primary" id="heroCtaBtn">
+          Lihat Pengalaman
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#contact" class="btn-ghost" id="heroContactBtn">
+          Hubungi Saya
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">3.78</span>
+          <span class="stat-label">IPK Sarjana</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">3</span>
+          <span class="stat-suffix">+</span>
+          <span class="stat-label">Sertifikasi Profesional</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">100</span>
+          <span class="stat-suffix">%</span>
+          <span class="stat-label">Dedikasi Kerja</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="profile-wrapper">
+        <div class="profile-ring ring-1"></div>
+        <div class="profile-ring ring-2"></div>
+        <div class="profile-ring ring-3"></div>
+        <div class="profile-img-container">
+          <img src="WhatsApp Image 2026-05-31 at 11.17.21.jpeg" alt="Adityo Ario Nugroho" class="profile-img" id="profileImg" />
+          <div class="profile-glow"></div>
+        </div>
+        <!-- Floating Tech Badges -->
+        <div class="float-badge badge-html" aria-label="Excel">Excel</div>
+        <div class="float-badge badge-css" aria-label="AutoCAD">AutoCAD</div>
+        <div class="float-badge badge-js" aria-label="Python">Python</div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator" id="scrollIndicator">
+      <span class="scroll-text">Scroll</span>
+      <div class="scroll-line">
+        <div class="scroll-dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT SECTION ========== -->
+  <section class="section about-section" id="about">
+    <div class="container">
+      <div class="section-header" data-aos>
+        <span class="section-tag">01 — Profil</span>
+        <h2 class="section-title">Tentang <span class="gradient-text">Saya</span></h2>
+        <p class="section-subtitle">Dedikasi, disiplin, dan komitmen untuk terus berkembang</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text" data-aos>
+          <p class="about-paragraph">
+            Saya adalah seorang Lulusan <strong>Sarjana Teknik Industri</strong> dari Universitas Bina Sarana Informatika yang disiplin, jujur, dan memiliki semangat tinggi untuk belajar.
+          </p>
+          <p class="about-paragraph">
+            Sebagai staf yang <strong>berorientasi pada detail</strong>, saya memiliki pengalaman dalam mengelola operasional kantor, pengarsipan dokumen, dan koordinasi jadwal. Saya mahir menggunakan Microsoft Office Suite dan sistem manajemen database.
+          </p>
+          <p class="about-paragraph">
+            Saya memiliki kemampuan komunikasi yang baik untuk berinteraksi dengan klien maupun internal tim guna memastikan alur kerja perusahaan berjalan efisien. Saya selalu berusaha untuk berinovasi melalui kemampuan <strong>problem solving</strong> dan berkomitmen memberikan kontribusi maksimal.
+          </p>
+
+          <div class="about-info-grid">
+            <div class="info-item">
+              <span class="info-label">Nama</span>
+              <span class="info-value">Adityo Ario Nugroho</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Pendidikan</span>
+              <span class="info-value">S1 Teknik Industri</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Email</span>
+              <span class="info-value">adityoariongrh@gmail.com</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">WhatsApp</span>
+              <span class="info-value">0857-1741-7653</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-cards" data-aos>
+          <div class="about-card glass-card">
+            <div class="card-icon">🎯</div>
+            <h3>Problem Solving</h3>
+            <p>Selalu berusaha mencari solusi inovatif untuk setiap tantangan dan hambatan.</p>
+          </div>
+          <div class="about-card glass-card">
+            <div class="card-icon">🤝</div>
+            <h3>Kerjasama Tim</h3>
+            <p>Mampu berkolaborasi dengan baik dan berkomunikasi efektif secara internal maupun eksternal.</p>
+          </div>
+          <div class="about-card glass-card">
+            <div class="card-icon">⏱️</div>
+            <h3>Manajemen Waktu</h3>
+            <p>Berorientasi pada detail dengan disiplin waktu yang tinggi dalam setiap pekerjaan.</p>
+          </div>
+          <div class="about-card glass-card">
+            <div class="card-icon">📈</div>
+            <h3>Adaptif</h3>
+            <p>Memiliki antusias dan semangat tinggi untuk terus belajar hal-hal baru.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SKILLS SECTION ========== -->
+  <section class="section skills-section" id="skills">
+    <div class="container">
+      <div class="section-header" data-aos>
+        <span class="section-tag">02 — Keahlian</span>
+        <h2 class="section-title">Keahlian <span class="gradient-text">Profesional</span></h2>
+        <p class="section-subtitle">Hard skills dan soft skills yang saya kuasai</p>
+      </div>
+
+      <div class="skills-layout">
+        <div class="skills-bars" data-aos>
+          <h3 class="skills-category-title">Hard Skills (Tools)</h3>
+
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Microsoft Office (Excel, Word, PowerPoint)</span>
+              <span class="skill-percent">95%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-width="95" style="--skill-color: #217346;"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Google Workspace & Sheets</span>
+              <span class="skill-percent">90%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-width="90" style="--skill-color: #fbbc04;"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">AutoCAD</span>
+              <span class="skill-percent">80%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-width="80" style="--skill-color: #e62020;"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Python</span>
+              <span class="skill-percent">75%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-width="75" style="--skill-color: #3776ab;"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">POM QM</span>
+              <span class="skill-percent">85%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-width="85" style="--skill-color: #a855f7;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-tech-grid" data-aos>
+          <h3 class="skills-category-title">Soft Skills Terkemuka</h3>
+          <div class="tech-grid" style="gap: 16px;">
+            <div class="tech-chip" style="font-size: 1rem; padding: 12px 20px;">
+              <span class="tech-icon">🗣️</span>Komunikasi Baik
+            </div>
+            <div class="tech-chip" style="font-size: 1rem; padding: 12px 20px;">
+              <span class="tech-icon">🧩</span>Problem Solving
+            </div>
+            <div class="tech-chip" style="font-size: 1rem; padding: 12px 20px;">
+              <span class="tech-icon">⏳</span>Manajemen Waktu
+            </div>
+            <div class="tech-chip" style="font-size: 1rem; padding: 12px 20px;">
+              <span class="tech-icon">✔️</span>Bertanggung Jawab
+            </div>
+            <div class="tech-chip" style="font-size: 1rem; padding: 12px 20px;">
+              <span class="tech-icon">🔄</span>Adaptasi Cepat
+            </div>
+            <div class="tech-chip" style="font-size: 1rem; padding: 12px 20px;">
+              <span class="tech-icon">👥</span>Kerjasama Tim
+            </div>
+            <div class="tech-chip" style="font-size: 1rem; padding: 12px 20px;">
+              <span class="tech-icon">📊</span>Kemampuan Analisis
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EXPERIENCE SECTION ========== -->
+  <section class="section experience-section" id="experience">
+    <div class="container">
+      <div class="section-header" data-aos>
+        <span class="section-tag">03 — Pengalaman</span>
+        <h2 class="section-title">Pengalaman <span class="gradient-text">Profesional</span></h2>
+        <p class="section-subtitle">Perjalanan karir, magang, dan keorganisasian</p>
+      </div>
+
+      <div class="timeline" data-aos>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content glass-card">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-title">Crew Store (Kerja)</h3>
+                <span class="timeline-company">CV. Exodrinks Indonesia</span>
+              </div>
+              <span class="timeline-period">Okt 2025 — Jan 2026</span>
+            </div>
+            <ul class="timeline-desc" style="list-style-type: disc; padding-left: 20px;">
+              <li>Menyambut dan melayani pelanggan dengan ramah dan antusias.</li>
+              <li>Melakukan proses pembayaran dan pengembalian dengan efisien.</li>
+              <li>Melakukan stock opname.</li>
+            </ul>
+            <div class="timeline-tags">
+              <span>Customer Service</span><span>Point of Sales</span><span>Stock Opname</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content glass-card">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-title">Admin Gudang (Magang)</h3>
+                <span class="timeline-company">PT. Anugerah Mekanika Sukses Abadi</span>
+              </div>
+              <span class="timeline-period">Okt 2024 — Jan 2025</span>
+            </div>
+            <ul class="timeline-desc" style="list-style-type: disc; padding-left: 20px;">
+              <li>Mengelola barang masuk/keluar serta memastikan kesesuaian kualitas dan kuantitas.</li>
+              <li>Menyusun laporan perencanaan pengadaan barang & purchase plan.</li>
+              <li>Melakukan stock opname dan pengawasan penyimpanan barang sesuai SOP.</li>
+              <li>Mengeluarkan dokumen surat jalan serta memeriksa bukti penerimaan barang.</li>
+              <li>Mengawasi penempatan barang, retur dan pemeliharaan peralatan gudang.</li>
+            </ul>
+            <div class="timeline-tags">
+              <span>Administrasi</span><span>Inventory Management</span><span>SOP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content glass-card">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-title">Anggota Divisi Korasi</h3>
+                <span class="timeline-company">Himpunan Mahasiswa Teknik Industri (HIMTI)</span>
+              </div>
+              <span class="timeline-period">Jan 2023 — Des 2023</span>
+            </div>
+            <ul class="timeline-desc" style="list-style-type: disc; padding-left: 20px;">
+              <li>Mengembangkan potensi seni dari mahasiswa teknik industri, terutama anggota HIMTI.</li>
+              <li>Melakukan pembinaan beberapa bidang olahraga yang diminati oleh anggota HIMTI.</li>
+              <li>Menampung minat dan bakat HIMTI yang berpotensi dalam beberapa bidang olahraga.</li>
+            </ul>
+            <div class="timeline-tags">
+              <span>Organisasi</span><span>Leadership</span><span>Event Management</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EDUCATION SECTION ========== -->
+  <section class="section about-section" id="education" style="padding-top: 40px;">
+    <div class="container">
+      <div class="section-header" data-aos>
+        <span class="section-tag">04 — Pendidikan</span>
+        <h2 class="section-title">Riwayat <span class="gradient-text">Pendidikan</span></h2>
+      </div>
+
+      <div class="projects-grid" style="grid-template-columns: 1fr 1fr; max-width: 900px; margin: 0 auto;">
+        
+        <div class="project-card glass-card" style="padding: 32px;" data-aos>
+          <div style="font-size: 2.5rem; margin-bottom: 16px;">🎓</div>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--clr-text); margin-bottom: 8px;">Sarjana Teknik Industri</h3>
+          <p style="color: var(--clr-primary-2); font-weight: 600; margin-bottom: 12px;">Universitas Bina Sarana Informatika</p>
+          <p style="color: var(--clr-text-muted); font-size: 0.9rem; margin-bottom: 16px; font-family: var(--font-mono);">Agustus 2021 — Agustus 2025</p>
+          <div style="display: inline-block; padding: 6px 16px; background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.3); color: #4ade80; border-radius: 100px; font-weight: 600;">IPK: 3.78 / 4.00</div>
+        </div>
+
+        <div class="project-card glass-card" style="padding: 32px;" data-aos>
+          <div style="font-size: 2.5rem; margin-bottom: 16px;">🏫</div>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--clr-text); margin-bottom: 8px;">Ilmu Pengetahuan Alam (IPA)</h3>
+          <p style="color: var(--clr-accent); font-weight: 600; margin-bottom: 12px;">SMA An Nurmaniyah</p>
+          <p style="color: var(--clr-text-muted); font-size: 0.9rem; font-family: var(--font-mono);">Juli 2018 — Juli 2021</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CERTIFICATIONS SECTION ========== -->
+  <section class="section skills-section" id="certifications">
+    <div class="container">
+      <div class="section-header" data-aos>
+        <span class="section-tag">05 — Sertifikasi</span>
+        <h2 class="section-title">Lisensi & <span class="gradient-text">Sertifikasi</span></h2>
+        <p class="section-subtitle">Pengakuan kompetensi dari lembaga profesional</p>
+      </div>
+
+      <div class="projects-grid" style="grid-template-columns: 1fr;">
+        
+        <div class="project-card glass-card" style="display: flex; flex-direction: column; gap: 16px; padding: 32px;" data-aos>
+          <div style="display: flex; align-items: flex-start; gap: 24px;">
+            <div style="width: 64px; height: 64px; background: var(--grad-primary); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem; flex-shrink: 0;">📜</div>
+            <div>
+              <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; color: var(--clr-text);">Sertifikat Pelatihan Intensif 2 Minggu Microsoft Excel</h3>
+              <p style="color: var(--clr-text-muted); margin-bottom: 12px;">Tahun: 2026</p>
+              <div class="timeline-tags"><span>Microsoft Excel</span><span>Data Analytics</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card glass-card" style="display: flex; flex-direction: column; gap: 16px; padding: 32px;" data-aos>
+          <div style="display: flex; align-items: flex-start; gap: 24px;">
+            <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #f59e0b, #fbbf24); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem; flex-shrink: 0;">🏆</div>
+            <div>
+              <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; color: var(--clr-text);">Sertifikat Kompetensi Perencanaan dan Pengendalian Produksi</h3>
+              <p style="color: var(--clr-text-muted); margin-bottom: 4px;">Penerbit: Lembaga Sertifikasi Profesi - BNSP</p>
+              <p style="color: var(--clr-text-muted); margin-bottom: 12px;">Tahun: 2025</p>
+              <div class="timeline-tags"><span>Production Planning</span><span>PPIC</span><span>BNSP</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card glass-card" style="display: flex; flex-direction: column; gap: 16px; padding: 32px;" data-aos>
+          <div style="display: flex; align-items: flex-start; gap: 24px;">
+            <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #06b6d4, #3b82f6); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem; flex-shrink: 0;">🏅</div>
+            <div>
+              <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; color: var(--clr-text);">Sertifikat Kompetensi Pengendalian Kualitas Sistem Manufaktur</h3>
+              <p style="color: var(--clr-text-muted); margin-bottom: 4px;">Penerbit: Lembaga Sertifikasi Profesi - BNSP</p>
+              <p style="color: var(--clr-text-muted); margin-bottom: 12px;">Tahun: 2024</p>
+              <div class="timeline-tags"><span>Quality Control</span><span>Manufacturing</span><span>BNSP</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT SECTION ========== -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="section-header" data-aos>
+        <span class="section-tag">06 — Kontak</span>
+        <h2 class="section-title">Mari <span class="gradient-text">Terhubung</span></h2>
+        <p class="section-subtitle">Silakan hubungi saya untuk peluang kerja atau kolaborasi</p>
+      </div>
+
+      <div class="contact-layout">
+        <div class="contact-info" data-aos>
+          <div class="contact-intro">
+            <p>Saya selalu terbuka untuk mendiskusikan peluang karir, berbagi pengalaman, maupun sekadar berjejaring. Jangan ragu untuk menghubungi saya melalui kontak di bawah ini!</p>
+          </div>
+
+          <div class="contact-channels">
+            <a href="mailto:adityoariongrh@gmail.com" class="contact-channel glass-card" id="emailChannel">
+              <div class="channel-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div class="channel-info">
+                <span class="channel-label">Email</span>
+                <span class="channel-value">adityoariongrh@gmail.com</span>
+              </div>
+              <svg class="channel-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+
+            <a href="https://wa.me/6285717417653" target="_blank" rel="noopener" class="contact-channel glass-card" id="waChannel">
+              <div class="channel-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+              </div>
+              <div class="channel-info">
+                <span class="channel-label">WhatsApp</span>
+                <span class="channel-value">+62 857-1741-7653</span>
+              </div>
+              <svg class="channel-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+
+            <a href="https://linkedin.com/in/adityo-ario-nugroho" target="_blank" rel="noopener" class="contact-channel glass-card" id="linkedinChannel">
+              <div class="channel-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+              </div>
+              <div class="channel-info">
+                <span class="channel-label">LinkedIn</span>
+                <span class="channel-value">linkedin.com/in/adityo-ario-nugroho</span>
+              </div>
+              <svg class="channel-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper" data-aos>
+          <form class="contact-form glass-card" id="contactForm" novalidate>
+            <h3 class="form-title">Kirim Pesan</h3>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactName">Nama Lengkap</label>
+                <input type="text" id="contactName" name="name" placeholder="John Doe" required autocomplete="name" />
+                <span class="form-error" id="nameError"></span>
+              </div>
+              <div class="form-group">
+                <label for="contactEmail">Email</label>
+                <input type="email" id="contactEmail" name="email" placeholder="john@example.com" required autocomplete="email" />
+                <span class="form-error" id="emailError"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactSubject">Subjek</label>
+              <input type="text" id="contactSubject" name="subject" placeholder="Tawaran Pekerjaan" required />
+              <span class="form-error" id="subjectError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage">Pesan</label>
+              <textarea id="contactMessage" name="message" rows="5" placeholder="Tuliskan pesan Anda di sini..." required></textarea>
+              <span class="form-error" id="messageError"></span>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">
+              <span class="btn-text">Kirim Pesan</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <span class="logo-bracket">&lt;</span>
+          <span class="logo-name">Adit</span>
+          <span class="logo-bracket">/&gt;</span>
+        </div>
+        <p class="footer-tagline">Disiplin • Integritas • Dedikasi</p>
+        <p class="footer-copy">© 2026 Adityo Ario Nugroho. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <div class="toast-icon">✓</div>
+    <div class="toast-content">
+      <strong>Pesan Terkirim!</strong>
+      <p>Terima kasih, saya akan segera menghubungi Anda.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
